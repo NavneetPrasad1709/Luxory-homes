@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  ::selection {
+    background: #15130e;
+    color: #f2efe7;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #e9e5da;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c2bbab;
+    border: 3px solid #e9e5da;
+    border-radius: 999px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #1f4d38;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-content px-6 sm:px-8 lg:px-12 xl:px-16;
+  }
+  /* Small uppercase eyebrow label — short architectural pine rule */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-7 bg-pine;
+  }
+  .display {
+    @apply font-display font-bold uppercase leading-[0.88] tracking-tightest;
+  }
+  /* Section rhythm */
+  .section {
+    @apply py-20 sm:py-28 lg:py-36;
+  }
+  .section-tight {
+    @apply py-20 sm:py-24 lg:py-32;
+  }
+  /* Animated link underline */
+  .ul-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ul-link:hover,
+  .ul-link[data-active='true'] {
+    background-size: 100% 1.5px;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .mask-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+  .outline-text {
+    -webkit-text-stroke: 1.4px #15130e;
+    color: transparent;
+  }
+  .outline-text-light {
+    -webkit-text-stroke: 1.4px #f2efe7;
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
